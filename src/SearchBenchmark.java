@@ -18,6 +18,8 @@ public class SearchBenchmark {
         runBinary();
         System.out.println();
         runEdgeCases();
+        System.out.println();
+        runSummary();
     }
 
     // Sequential search on the original (unsorted) data
@@ -52,5 +54,30 @@ public class SearchBenchmark {
     // Edge cases required by the lab
     static void runEdgeCases() {
         // TODO: implemented in feature/edge-cases
+    }
+
+    // Summary: total comparisons of both searches and final conclusion
+    static void runSummary() {
+        System.out.println("=== Summary ===");
+        int[] sorted = ORIGINAL.clone();
+        InsertionSort.sort(sorted);
+
+        int sequentialTotal = 0;
+        int binaryTotal = 0;
+        for (int target : TARGETS) {
+            SequentialSearch.search(ORIGINAL, target);
+            sequentialTotal += SequentialSearch.comparisons;
+            BinarySearch.search(sorted, target);
+            binaryTotal += BinarySearch.comparisons;
+        }
+        System.out.println("Total comparisons for " + TARGETS.length + " searches -> sequential: "
+                + sequentialTotal + ", binary: " + binaryTotal);
+
+        int n = ORIGINAL.length;
+        double log2n = Math.log(n) / Math.log(2);
+        System.out.printf("Worst case for n = %d -> sequential: %d elements checked, "
+                + "binary: about %.1f halvings (log2 n)%n", n, n, log2n);
+        System.out.println("Conclusion: with 10 elements the difference is small and binary search "
+                + "needs sorted data; it pays off with large data or many searches.");
     }
 }
