@@ -27,7 +27,26 @@ public class SearchBenchmark {
 
     // Binary search on a sorted copy of the data
     static void runBinary() {
-        // TODO: implemented in feature/binary-search
+        System.out.println("=== Binary search (sorted data) ===");
+        int[] sorted = ORIGINAL.clone();
+        long startSort = System.nanoTime();
+        InsertionSort.sort(sorted);
+        long sortTime = System.nanoTime() - startSort;
+        System.out.println("Sorted data: " + Arrays.toString(sorted));
+        System.out.println("Sorting cost (one time): " + sortTime + " ns");
+
+        System.out.printf("%-7s %-6s %-6s %-9s%n", "Target", "Index", "Comp.", "Time(ns)");
+        for (int target : TARGETS) {
+            int index = BinarySearch.search(sorted, target);
+            int comparisons = BinarySearch.comparisons;
+
+            for (int i = 0; i < 100_000; i++) BinarySearch.search(sorted, target); // warm-up
+            long start = System.nanoTime();
+            for (int i = 0; i < REPETITIONS; i++) BinarySearch.search(sorted, target);
+            double time = (double) (System.nanoTime() - start) / REPETITIONS;
+
+            System.out.printf("%-7d %-6d %-6d %-9.2f%n", target, index, comparisons, time);
+        }
     }
 
     // Edge cases required by the lab
