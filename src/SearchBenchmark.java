@@ -24,7 +24,20 @@ public class SearchBenchmark {
 
     // Sequential search on the original (unsorted) data
     static void runSequential() {
-        // TODO: implemented in feature/sequential-search
+        System.out.println("=== Sequential search (unsorted data) ===");
+        System.out.printf("%-7s %-6s %-6s %-9s%n", "Target", "Index", "Comp.", "Time(ns)");
+        for (int target : TARGETS) {
+            int index = SequentialSearch.search(ORIGINAL, target);
+            int comparisons = SequentialSearch.comparisons;
+
+            for (int i = 0; i < 100_000; i++) SequentialSearch.search(ORIGINAL, target); // warm-up
+            long start = System.nanoTime();
+
+            for (int i = 0; i < REPETITIONS; i++) SequentialSearch.search(ORIGINAL, target);
+            double time = (double) (System.nanoTime() - start) / REPETITIONS;
+
+            System.out.printf("%-7d %-6d %-6d %-9.2f%n", target, index, comparisons, time);
+        }
     }
 
     // Binary search on a sorted copy of the data
