@@ -66,7 +66,24 @@ public class SearchBenchmark {
 
     // Edge cases required by the lab
     static void runEdgeCases() {
-        // TODO: implemented in feature/edge-cases
+        System.out.println("=== Edge cases ===");
+        int[] sorted = ORIGINAL.clone();
+        InsertionSort.sort(sorted);
+
+        int[] empty = {};
+        System.out.println("Empty array -> sequential: " + SequentialSearch.search(empty, 5)
+                + ", binary: " + BinarySearch.search(empty, 5));
+
+        int[] duplicates = {3, 7, 7, 7, 9, 12, 15, 18, 21, 30};
+        System.out.println("Duplicates, looking for 7 -> sequential: index "
+                + SequentialSearch.search(duplicates, 7) + " (always the first one), binary: index "
+                + BinarySearch.search(duplicates, 7) + " (a valid one, not always the first)");
+
+        System.out.println("Lower limit (1) -> binary: " + BinarySearch.search(sorted, 1));
+        System.out.println("Upper limit (99) -> binary: " + BinarySearch.search(sorted, 99));
+
+        System.out.println("Binary search on UNSORTED data looking for 4 -> "
+                + BinarySearch.search(ORIGINAL, 4) + " (wrong: 4 is at index 6, data must be sorted)");
     }
 
     // Summary: total comparisons of both searches and final conclusion
